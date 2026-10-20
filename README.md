@@ -6,11 +6,12 @@ snapshots stored in PostgreSQL.
 
 ## Overview
 
-This project was built to solve a real problem: manually checking competitor 
-prices for a TCG card inventory is time-consuming and easy to neglect. This 
+This project was built to solve a real problem: manually tracking ever-changing
+price trends and competitor prices for a TCG card inventory is time-consuming, 
+and neglecting it can result in less sales or lost profit. This 
 pipeline automates the process entirely — pulling live pricing from the 
-JustTCG API, comparing it against listed prices, and flagging cards that are 
-significantly over or under market.
+JustTCG API, comparing against inventory, and flagging cards that are 
+significantly over or under the current market value.
 
 ## Features
 
@@ -20,7 +21,7 @@ significantly over or under market.
 - Caches card IDs in PostgreSQL to minimize API calls on repeat runs
 - Flags each listing as Underpriced, Overpriced, OK, or Unknown
 - Saves daily price snapshots to PostgreSQL for historical trend analysis
-- Runs automatically via Windows Task Scheduler
+- Can be configured to run automatically via Windows Task Scheduler
 
 ## Tech Stack
 
@@ -32,10 +33,10 @@ significantly over or under market.
 
 ## Project Structure
 
-- `price_check.py`    # Main pipeline script
-- `price_lookup.py`   # JustTCG API integration and condition mapping
-- `config.py.example` # Template for API key and database credentials
-- `requirements.txt`  # Python dependencies
+- `price_check.py`     Main pipeline script
+- `price_lookup.py`    JustTCG API integration and condition mapping
+- `config.py.example`  Template for API key and database credentials
+- `requirements.txt`   Python dependencies
 
 
 ## Setup
