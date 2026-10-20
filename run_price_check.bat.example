@@ -1,0 +1,3 @@
+@echo off
+cd "C:\path\to\your\project\folder"
+C:\Python311\python.exe price_check.py >> price_check_log.txt 2>&1

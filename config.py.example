@@ -1,0 +1,2 @@
+JUSTTCG_API_KEY = "your_justtcg_api_key_here"
+DB_PASSWORD     = "your_postgres_password_here"

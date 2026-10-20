@@ -1,0 +1,7 @@
+config.py
+price_check_log.txt
+discover_printings.py
+run_price_check.bat
+*.csv
+__pycache__/
+*.pyc
