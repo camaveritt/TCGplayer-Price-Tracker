@@ -19,7 +19,7 @@ significantly over or under the current market value.
 - Fetches live market prices from the JustTCG REST API
 - Maps TCGPlayer condition strings to JustTCG condition/printing parameters
 - Caches card IDs in PostgreSQL to minimize API calls on repeat runs
-- Flags each listing as Underpriced, Overpriced, OK, or Unknown
+- Flags each listing as Underpriced, Overpriced, OK, or Unknown (These parameters can be customized in price_check.py)
 - Saves daily price snapshots to PostgreSQL for historical trend analysis
 - Can be configured to run automatically via Windows Task Scheduler
 
@@ -46,7 +46,7 @@ significantly over or under the current market value.
 3. Copy `config.py.example` to `config.py` and fill in your credentials
 4. Set up PostgreSQL and run the table creation SQL (see below)
 5. Copy `run_price_check.bat.example` to `run_price_check.bat` and update the path to match your project folder location
-6. Export your TCGPlayer inventory CSV and place it in the project folder
+6. Export your TCGPlayer inventory CSV and place it in the project folder. The script looks for the most recent file matching TCGplayer__MyPricing_*.csv in the project folder.
 7. Run `python price_check.py`
 
 ## Database Setup
