@@ -1,11 +1,25 @@
 import pandas as pd
 import psycopg2
+import glob
+import os
+
 from datetime import date
 from price_lookup import get_prices
 from config import DB_PASSWORD
 
-# Load your TCGplayer export
-df = pd.read_csv("TCGplayer__MyPricing_20260330_021043.csv")
+# Find the most recent TCGplayer export in the project folder
+csv_files = glob.glob("TCGplayer__MyPricing_*.csv")
+
+if not csv_files:
+    raise FileNotFoundError(
+        "No TCGplayer export found. Download your pricing CSV from "
+        "TCGplayer and place it in the project folder."
+    )
+
+latest_csv = max(csv_files, key=os.path.getmtime)
+print(f"Loading inventory from: {latest_csv}")
+
+df = pd.read_csv(latest_csv)
 
 # Rename columns
 df = df.rename(columns={
@@ -22,10 +36,10 @@ df = df.rename(columns={
 # Remove listings with no inventory
 df = df[df["Total Quantity"] > 0]
 
-# Remove sealed/unopened products — no API pricing available
+# Remove sealed/unopened products as JustTCG does not track sealed product prices
 df = df[df["condition"] != "Unopened"]
 
-# Keep only relevant columns
+# Keep only relevant columns (removing Product Line)
 df = df[["tcgplayer_id", "name", "set_name", "condition", "product_line", "my_price", "market_price", "low_price"]]
 
 # Drop rows where my_price is missing
