@@ -1,6 +1,6 @@
 # TCGplayer Price Tracker
 
-An automated ETL pipeline that fetches live market pricing for a TCGPlayer 
+An automated ETL pipeline that fetches live market pricing for a TCGplayer 
 seller inventory and delivers a daily flagged price report, with historical 
 snapshots stored in PostgreSQL.
 
@@ -15,9 +15,9 @@ significantly over or under the current market value.
 
 ## Features
 
-- Loads active inventory from a TCGPlayer seller CSV export
+- Loads active inventory from a TCGplayer seller CSV export
 - Fetches live market prices from the JustTCG REST API
-- Maps TCGPlayer condition strings to JustTCG condition/printing parameters
+- Maps TCGplayer condition strings to JustTCG condition/printing parameters
 - Caches card IDs in PostgreSQL to minimize API calls on repeat runs
 - Flags each listing as Underpriced, Overpriced, OK, or Unknown (These parameters can be customized in price_check.py)
 - Saves daily price snapshots to PostgreSQL for historical trend analysis
@@ -46,7 +46,7 @@ significantly over or under the current market value.
 3. Copy `config.py.example` to `config.py` and fill in your credentials
 4. Set up PostgreSQL and run the table creation SQL (see below)
 5. Copy `run_price_check.bat.example` to `run_price_check.bat` and update the path to match your project folder location
-6. Export your TCGPlayer inventory CSV and place it in the project folder. The script looks for the most recent file matching TCGplayer__MyPricing_*.csv in the project folder.
+6. Export your TCGplayer inventory CSV and place it in the project folder. The script looks for the most recent file matching TCGplayer__MyPricing_*.csv in the project folder.
 7. Run `python price_check.py`
 
 ## Database Setup
@@ -88,7 +88,7 @@ CREATE TABLE card_ids (
 - Requires a JustTCG API key (free tier available at justtcg.com)
 - Free tier is limited to 10 requests per minute — a paid plan is recommended 
   for inventories larger than 10 cards
-- TCGPlayer does not provide seller inventory API access, so a manual CSV 
+- TCGplayer does not provide seller inventory API access, so a manual CSV 
   export is required when inventory changes
 - Sealed products are excluded from price checking as JustTCG does not 
   provide pricing for sealed items
