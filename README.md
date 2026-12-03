@@ -1,4 +1,4 @@
-# TCGPlayer Price Tracker
+# TCGplayer Price Tracker
 
 An automated ETL pipeline that fetches live market pricing for a TCGPlayer 
 seller inventory and delivers a daily flagged price report, with historical 
